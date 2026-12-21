@@ -1,35 +1,28 @@
 class Solution {
 public:
     bool isValidSudoku(vector<vector<char>>& board) {
-        //track korte hobe: 9 rows, 9 columns, ar 9 ta boxes
-        bool row[9][9] = {};
-        bool col[9][9] = {};
-        bool box[9][9] = {};
+        vector<vector<bool>> rows(9, vector<bool>(9, false));
+        vector<vector<bool>> cols(9, vector<bool>(9, false));
+        vector<vector<bool>> boxes(9, vector<bool>(9, false));
 
-        for (int i = 0; i< 9; i++){
-            for (int j = 0; j< 9; j++){
-                //khali hole check krar drkar nei
-                if (board[i][j] == '.'){
+        for (int r = 0; r < 9; r++){
+            for (int c = 0; c < 9; c++){
+                if (board[r][c] == '.'){
                     continue;
                 }
 
-                int num = board[i][j] - '1';
+                int num = board[r][c] - '1';
 
-                int boxIndex = (i/3) * 3 + (j/3);
+                int boxIndex = (r/3) * 3 + (c / 3);
 
-                 if (row[i][num] ||
-                    col[j][num] ||
-                    box[boxIndex][num]) {
+                if (rows[r][num] || cols[c][num] || boxes[boxIndex][num]){
                     return false;
                 }
 
-                 row[i][num] = true;
-
-                // Mark this digit as seen in its column.
-                col[j][num] = true;
-
-                // Mark this digit as seen in its 3x3 box.
-                box[boxIndex][num] = true;
+                //mark visited
+                rows[r][num] = true;
+                cols[c][num] = true;
+                boxes[boxIndex][num] = true;
             }
         }
         return true;
